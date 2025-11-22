@@ -1,0 +1,821 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Adam Bhouri - Software Engineer</title>
+		<style>
+			/* Batman Theme Colors */
+			:root {
+				--primary-bg: #0f0f0f; /* Darkest grey, almost black */
+				--secondary-bg: #1a1a1a; /* Slightly lighter dark grey */
+				--text-color: #f0f0f0; /* Off-white */
+				--accent-color: #fcdb03; /* Batman yellow */
+				--border-color: #333; /* Dark border for separation */
+			}
+
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif; /* Modern sans-serif */
+				line-height: 1.6;
+				background: var(--primary-bg);
+				color: var(--text-color);
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+			}
+
+			.container {
+				max-width: 1100px;
+				margin: 0 auto;
+				padding: 0 30px;
+			}
+
+			a {
+				color: var(--accent-color);
+				text-decoration: none;
+				transition: color 0.3s ease;
+			}
+
+			a:hover {
+				color: #fff; /* Lighter yellow on hover */
+			}
+
+			/* Hero Section */
+			.hero {
+				min-height: 100vh;
+				display: flex;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				text-align: center;
+				padding: 80px 30px;
+				background: var(--primary-bg);
+				position: relative;
+				overflow: hidden;
+			}
+
+			/* Subtle background pattern for Batman feel */
+			.hero::before {
+				content: '';
+				position: absolute;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: radial-gradient(
+					circle at center,
+					rgba(252, 219, 3, 0.05) 0%,
+					transparent 70%
+				);
+				opacity: 0.3;
+				pointer-events: none;
+			}
+
+			.hero-image {
+				width: 120px;
+				height: 120px;
+				background: var(--accent-color);
+				border-radius: 50%;
+				margin-bottom: 40px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				font-size: 48px;
+				font-weight: 700;
+				color: var(--primary-bg);
+				border: 3px solid var(--text-color);
+				box-shadow: 0 0 20px rgba(252, 219, 3, 0.5);
+			}
+
+			.hero-name {
+				font-size: 3.5em;
+				font-weight: 700;
+				margin-bottom: 20px;
+				color: var(--text-color);
+				text-shadow: 0 0 10px rgba(252, 219, 3, 0.3);
+			}
+
+			.hero-value-prop {
+				font-size: 1.8em;
+				font-weight: 300;
+				color: var(--text-color);
+				max-width: 600px;
+				margin: 0 auto 50px;
+				letter-spacing: 1px;
+			}
+
+			.hero-cta {
+				display: inline-block;
+				padding: 18px 40px;
+				background: var(--accent-color);
+				color: var(--primary-bg);
+				font-size: 1.1em;
+				font-weight: 600;
+				border-radius: 5px;
+				transition: background 0.3s ease, transform 0.3s ease;
+				border: none;
+				cursor: pointer;
+				box-shadow: 0 5px 15px rgba(252, 219, 3, 0.4);
+			}
+
+			.hero-cta:hover {
+				background: #fff; /* Lighter yellow */
+				transform: translateY(-3px);
+				box-shadow: 0 8px 20px rgba(252, 219, 3, 0.6);
+			}
+			/* Scroll Indicator (small animated chevron) */
+			.scroll-indicator {
+				position: absolute;
+				left: 50%;
+				bottom: 24px;
+				transform: translateX(-50%);
+				width: 44px; /* larger hit area */
+				height: 44px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				opacity: 0.95;
+				z-index: 10;
+				background: transparent; /* avoid default button background */
+				border: none;
+				padding: 0;
+				-webkit-appearance: none;
+				appearance: none;
+			}
+
+			.scroll-indicator:focus {
+				outline: 3px solid rgba(252, 219, 3, 0.15);
+				outline-offset: 6px;
+				border-radius: 999px;
+			}
+
+			.scroll-indicator .chev {
+				width: 14px;
+				height: 14px;
+				border-right: 3px solid var(--accent-color);
+				border-bottom: 3px solid var(--accent-color);
+				transform: rotate(45deg);
+				animation: bounce 1.6s infinite;
+				opacity: 0.95;
+			}
+
+			@keyframes bounce {
+				0% {
+					transform: translateY(-6px) rotate(45deg);
+					opacity: 0.35;
+				}
+				50% {
+					transform: translateY(6px) rotate(45deg);
+					opacity: 1;
+				}
+				100% {
+					transform: translateY(-6px) rotate(45deg);
+					opacity: 0.35;
+				}
+			}
+
+			/* Content Section */
+			.content-section {
+				padding: 100px 0;
+				background: var(--secondary-bg);
+				border-top: 1px solid var(--border-color);
+				border-bottom: 1px solid var(--border-color);
+			}
+
+			.content-section:nth-of-type(even) {
+				background: var(--primary-bg);
+			}
+
+			.section-title {
+				font-size: 2.5em;
+				font-weight: 700;
+				color: var(--accent-color);
+				text-align: center;
+				margin-bottom: 15px;
+				text-transform: uppercase;
+				letter-spacing: 2px;
+			}
+
+			.section-subtitle {
+				font-size: 1.2em;
+				font-weight: 300;
+				color: var(--text-color);
+				text-align: center;
+				max-width: 700px;
+				margin: 0 auto 60px;
+			}
+
+			/* Stats Row */
+			.stats-row {
+				display: flex;
+				justify-content: center;
+				gap: 60px;
+				margin: 60px 0;
+				flex-wrap: wrap;
+			}
+
+			.stat-item {
+				text-align: center;
+				padding: 20px;
+				background: var(--primary-bg);
+				border-radius: 8px;
+				border: 1px solid var(--border-color);
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+				flex: 1;
+				min-width: 180px;
+				max-width: 250px;
+			}
+
+			.stat-number {
+				font-size: 3em;
+				font-weight: 700;
+				color: var(--accent-color);
+				margin-bottom: 10px;
+			}
+
+			.stat-label {
+				font-size: 1.1em;
+				font-weight: 500;
+				color: var(--text-color);
+				text-transform: uppercase;
+				letter-spacing: 1px;
+			}
+
+			/* Simple Grid (for Skills) */
+			.simple-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+				gap: 40px;
+				margin-top: 50px;
+			}
+
+			.grid-item {
+				text-align: center;
+				background: var(--primary-bg);
+				padding: 30px;
+				border-radius: 8px;
+				border: 1px solid var(--border-color);
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+				transition: transform 0.3s ease, box-shadow 0.3s ease;
+			}
+
+			.grid-item:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 10px 25px rgba(252, 219, 3, 0.2);
+			}
+
+			.grid-icon {
+				width: 80px;
+				height: 80px;
+				background: var(--accent-color);
+				margin: 0 auto 20px;
+				border-radius: 12px;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				font-size: 3em;
+				color: var(--primary-bg);
+				font-weight: 700;
+				box-shadow: 0 0 15px rgba(252, 219, 3, 0.4);
+			}
+
+			.grid-title {
+				font-size: 1.5em;
+				font-weight: 600;
+				color: var(--text-color);
+				margin-bottom: 15px;
+			}
+
+			.grid-text {
+				font-size: 1em;
+				color: var(--text-color);
+				line-height: 1.7;
+			}
+
+			/* Projects Grid */
+			.projects-grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 40px;
+				margin-top: 50px;
+			}
+
+			.project-item {
+				background: var(--primary-bg);
+				padding: 30px;
+				border-radius: 8px;
+				border: 1px solid var(--border-color);
+				box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+				transition: transform 0.3s ease, box-shadow 0.3s ease;
+				display: flex;
+				flex-direction: column;
+			}
+
+			.project-item:hover {
+				transform: translateY(-5px);
+				box-shadow: 0 10px 25px rgba(252, 219, 3, 0.2);
+			}
+
+			.project-item h3 {
+				font-size: 1.8em;
+				color: var(--accent-color);
+				margin-bottom: 10px;
+				font-weight: 700;
+			}
+
+			.project-item p {
+				font-size: 1em;
+				color: var(--text-color);
+				margin-bottom: 15px;
+				flex-grow: 1; /* Allows description to take up space */
+			}
+
+			.project-item .tech-stack {
+				font-style: italic;
+				color: #aaa;
+				margin-bottom: 10px;
+			}
+
+			.project-item .project-links {
+				margin-top: 15px;
+				display: flex;
+				gap: 15px;
+				flex-wrap: wrap;
+			}
+
+			.project-item .project-links a {
+				display: inline-block;
+				padding: 10px 20px;
+				background: var(--secondary-bg);
+				border: 1px solid var(--accent-color);
+				color: var(--accent-color);
+				border-radius: 5px;
+				font-size: 0.9em;
+				font-weight: 600;
+				transition: background 0.3s ease, color 0.3s ease,
+					border-color 0.3s ease;
+			}
+
+			.project-item .project-links a:hover {
+				background: var(--accent-color);
+				color: var(--primary-bg);
+				border-color: var(--accent-color);
+			}
+
+			/* About Section */
+			.about-content {
+				max-width: 800px;
+				margin: 0 auto;
+				text-align: center;
+			}
+
+			.about-content p {
+				font-size: 1.1em;
+				color: var(--text-color);
+				margin-bottom: 25px;
+				line-height: 1.8;
+			}
+
+			/* Contact CTA */
+			.contact-cta {
+				text-align: center;
+				padding: 100px 30px;
+				background: var(--primary-bg);
+				border-top: 1px solid var(--border-color);
+			}
+
+			.cta-title {
+				font-size: 2.5em;
+				font-weight: 700;
+				color: var(--accent-color);
+				margin-bottom: 20px;
+				text-transform: uppercase;
+				letter-spacing: 2px;
+			}
+
+			.cta-text {
+				font-size: 1.2em;
+				font-weight: 300;
+				color: var(--text-color);
+				max-width: 600px;
+				margin: 0 auto 40px;
+			}
+
+			.cta-buttons {
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+				flex-wrap: wrap;
+			}
+
+			.cta-button {
+				display: inline-block;
+				padding: 18px 40px;
+				background: var(--secondary-bg);
+				color: var(--accent-color);
+				font-size: 1.1em;
+				font-weight: 600;
+				border-radius: 5px;
+				transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease,
+					border-color 0.3s ease;
+				border: 2px solid var(--accent-color);
+				cursor: pointer;
+			}
+
+			.cta-button:hover {
+				background: var(--accent-color);
+				color: var(--primary-bg);
+				transform: translateY(-3px);
+				box-shadow: 0 8px 20px rgba(252, 219, 3, 0.6);
+			}
+
+			/* Footer */
+			.footer {
+				padding: 50px 30px;
+				text-align: center;
+				border-top: 1px solid var(--border-color);
+				background: var(--secondary-bg);
+			}
+
+			.footer-links {
+				display: flex;
+				justify-content: center;
+				gap: 30px;
+				margin-bottom: 25px;
+				flex-wrap: wrap;
+			}
+
+			.footer-link {
+				width: 45px;
+				height: 45px;
+				background: var(--primary-bg);
+				border-radius: 50%;
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				font-size: 1.5em;
+				color: var(--accent-color);
+				border: 1px solid var(--border-color);
+				transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+			}
+
+			.footer-link:hover {
+				background: var(--accent-color);
+				color: var(--primary-bg);
+				transform: translateY(-3px);
+				box-shadow: 0 5px 15px rgba(252, 219, 3, 0.4);
+			}
+
+			.footer-text {
+				font-size: 0.9em;
+				color: #aaa;
+			}
+
+			/* Mobile Responsive */
+			@media (max-width: 768px) {
+				.hero {
+					min-height: auto;
+					padding: 60px 20px;
+				}
+
+				.hero-name {
+					font-size: 2.5em;
+				}
+
+				.hero-value-prop {
+					font-size: 1.4em;
+				}
+
+				.content-section {
+					padding: 60px 0;
+				}
+
+				.section-title {
+					font-size: 2em;
+				}
+
+				.section-subtitle {
+					font-size: 1em;
+					margin-bottom: 40px;
+				}
+
+				.stats-row {
+					flex-direction: column;
+					gap: 40px;
+					align-items: center;
+				}
+
+				.stat-item {
+					min-width: unset;
+					width: 80%;
+					max-width: 300px;
+				}
+
+				.simple-grid,
+				.projects-grid {
+					grid-template-columns: 1fr;
+					gap: 50px;
+				}
+
+				.cta-buttons {
+					flex-direction: column;
+					align-items: center;
+				}
+
+				.cta-button {
+					width: 100%;
+					max-width: 280px;
+				}
+
+				.footer-links {
+					gap: 20px;
+				}
+			}
+
+			@media (max-width: 480px) {
+				.hero-name {
+					font-size: 2em;
+				}
+				.hero-value-prop {
+					font-size: 1.2em;
+				}
+				.hero-cta {
+					padding: 15px 30px;
+					font-size: 1em;
+				}
+				.section-title {
+					font-size: 1.8em;
+				}
+				.cta-title {
+					font-size: 1.8em;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Hero Section -->
+		<section class="hero">
+			<div class="hero-image">AB</div>
+			<h1 class="hero-name">Adam Bhouri</h1>
+			<p class="hero-value-prop">Software Engineer</p>
+			<a href="mailto:adam.bhouri@gmail.com" class="hero-cta">Contact Me</a>
+			<button
+				class="scroll-indicator"
+				aria-label="Scroll down"
+				title="Scroll down"
+				type="button"
+			>
+				<span class="chev" aria-hidden="true"></span>
+				<span class="sr-only" style="position: absolute; left: -9999px"
+					>Scroll down</span
+				>
+			</button>
+		</section>
+
+		<!-- Stats Section -->
+		<section class="content-section">
+			<div class="container">
+				<div class="stats-row">
+					<div class="stat-item">
+						<div class="stat-number">4</div>
+						<div class="stat-label">Projects</div>
+					</div>
+					<div class="stat-item">
+						<div class="stat-number">1</div>
+						<div class="stat-label">Hackathon Won</div>
+					</div>
+					<div class="stat-item">
+						<div class="stat-number">30+</div>
+						<div class="stat-label">Participants Mentored</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Skills Section -->
+		<section class="content-section">
+			<div class="container">
+				<h2 class="section-title">Skills &amp; Expertise</h2>
+				<p class="section-subtitle">
+					Technologies I work with and my core competencies.
+				</p>
+				<div class="simple-grid">
+					<div class="grid-item">
+						<div class="grid-icon">R</div>
+						<h3 class="grid-title">React Development</h3>
+						<p class="grid-text">
+							Building dynamic and responsive user interfaces with modern React
+							practices.
+						</p>
+					</div>
+					<div class="grid-item">
+						<div class="grid-icon">N</div>
+						<h3 class="grid-title">Node.js &amp; Express</h3>
+						<p class="grid-text">
+							Crafting robust and scalable server-side applications and APIs.
+						</p>
+					</div>
+					<div class="grid-item">
+						<div class="grid-icon">F</div>
+						<h3 class="grid-title">Firebase Integration</h3>
+						<p class="grid-text">
+							Leveraging Firebase for backend services, authentication, and
+							real-time databases.
+						</p>
+					</div>
+					<div class="grid-item">
+						<div class="grid-icon">D</div>
+						<h3 class="grid-title">Deployment &amp; Docker</h3>
+						<p class="grid-text">
+							Streamlining application delivery and containerization for
+							efficient deployment.
+						</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- About Section -->
+		<section class="content-section">
+			<div class="container">
+				<h2 class="section-title">About Me</h2>
+				<p class="section-subtitle">
+					A dedicated Software Engineer based in Tunis, Tunisia.
+				</p>
+				<div class="about-content">
+					<p>
+						I am a Software Engineer with a passion for building full-stack
+						applications. My expertise spans across modern web technologies like
+						React, Node.js, Express, and Firebase. I focus on developing
+						scalable, responsive, and interactive web applications, from initial
+						concept to deployment and containerization.
+					</p>
+					<p>
+						I have experience in building projects using Angular, React, Shadcn
+						UI, TailwindCSS, Firebase, MongoDB, and Express. I've also had the
+						opportunity to mentor over 30 participants in a React bootcamp,
+						teaching frontend development, component-based design, and best
+						practices.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Projects Section -->
+		<section class="content-section">
+			<div class="container">
+				<h2 class="section-title">My Projects</h2>
+				<p class="section-subtitle">
+					A selection of my recent work showcasing my development skills.
+				</p>
+				<div class="projects-grid">
+					<div class="project-item">
+						<h3>Orbit.tn Website</h3>
+						<p class="tech-stack">React, Tailwind, Firebase</p>
+						<p>
+							Orbit.tn is an event website featuring a landing page and a
+							complete registration system for multiple workshops, bootcamps,
+							and hackathons. I built it from scratch using React, Shadcn UI
+							components, and Firebase, handling both the frontend and backend
+							functionality.
+						</p>
+						<div class="project-links">
+							<a
+								href="https://orbit.tn"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Live Demo</a
+							>
+							<a
+								href="https://drive.google.com/file/d/1a6cPRpPKOqWgQHesSYFTUils1VjuIttn/view?usp=drive_link"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Video Demos</a
+							>
+						</div>
+					</div>
+					<div class="project-item">
+						<h3>Recycling4Tunisia</h3>
+						<p class="tech-stack">(MERN) Reactjs, Nodejs, Express, Mongodb</p>
+						<p>
+							Recycling 4 Tunisia is a full MERN-stack website built for a
+							recycling initiative. I integrated a UI template into React,
+							developed the backend from scratch, and implemented features for
+							displaying collection of selling points, and informational
+							content.
+						</p>
+						<div class="project-links">
+							<a
+								href="https://drive.google.com/file/d/18mXDp7olzZEpxibMjwD5jMsTsUv59Hu3/view?usp=sharing"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Demo Video</a
+							>
+						</div>
+					</div>
+					<div class="project-item">
+						<h3>ChabebID</h3>
+						<p class="tech-stack">Angular, Scss</p>
+						<p>
+							Chabeb is an e-commerce website where I converted Figma UI designs
+							into a scalable, fully responsive Angular application. My work
+							focused on implementing reusable components, clean layouts, and
+							maintaining design consistency across all screens.
+						</p>
+						<!-- No live demo or video provided -->
+					</div>
+					<div class="project-item">
+						<h3>Recrutement Platform</h3>
+						<p class="tech-stack">Reactjs, Tailwind</p>
+						<p>
+							A recruitment platform that helps a company track clients and
+							match them with job opportunities. I worked on the frontend,
+							integrating a React UI template and building the core interfaces
+							used by the internal team.
+						</p>
+						<!-- No live demo or video provided -->
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact CTA -->
+		<section class="contact-cta">
+			<h2 class="cta-title">Ready to build something great?</h2>
+			<p class="cta-text">
+				Let's connect and discuss your next project or opportunity.
+			</p>
+			<div class="cta-buttons">
+				<a href="mailto:adam.bhouri@gmail.com" class="cta-button">Email Me</a>
+				<a
+					href="https://github.com/Adam-BH"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="cta-button"
+					>View GitHub</a
+				>
+			</div>
+		</section>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="footer-links">
+				<a
+					href="https://github.com/Adam-BH"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="footer-link"
+					>GH</a
+				>
+				<a
+					href="https://www.linkedin.com/in/adam-bhouri-2bb543192/"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="footer-link"
+					>IN</a
+				>
+			</div>
+			<p class="footer-text">© 2024 Adam Bhouri. All rights reserved.</p>
+			<p
+				class="footer-text"
+				style="margin-top: 8px; font-size: 0.85em; color: #bbb"
+			>
+				Generated with
+				<a
+					href="https://onboard.talentya.me"
+					target="_blank"
+					rel="noopener noreferrer"
+					style="color: var(--accent-color); text-decoration: underline"
+					>Talentya Onboard</a
+				>.
+			</p>
+		</footer>
+
+		<script>
+			// Smooth scroll when clicking the indicator
+			(function () {
+				var btn = document.querySelector('.scroll-indicator');
+				if (!btn) return;
+				btn.addEventListener('click', function () {
+					// find the next sibling section after hero
+					var hero = document.querySelector('.hero');
+					if (!hero) return;
+					var next = hero.nextElementSibling;
+					if (next) next.scrollIntoView({ behavior: 'smooth' });
+				});
+				// allow Enter/Space activation
+				btn.addEventListener('keydown', function (e) {
+					if (e.key === 'Enter' || e.key === ' ') {
+						e.preventDefault();
+						btn.click();
+					}
+				});
+			})();
+		</script>
+	</body>
+</html>
